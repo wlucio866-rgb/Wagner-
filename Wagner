@@ -1,0 +1,169 @@
+<!-- Coloque este código dentro do elemento HTML no Wix -->
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Para o meu amor 💖</title>
+<style>
+  body {
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x:hidden;
+    background: radial-gradient(circle at top, #ffafbd, #ffc3a0);
+    height:100vh;
+    color:#fff;
+    text-align:center;
+  }
+
+  .stars {
+    position: absolute;
+    width:100%;
+    height:100%;
+    background: transparent;
+    overflow:hidden;
+  }
+
+  .star {
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from {opacity:0;}
+    to {opacity:1;}
+  }
+
+  h1 {
+    font-size:3em;
+    margin-top:50px;
+    text-shadow: 2px 2px 10px #ff69b4;
+    animation: fadeIn 2s ease-in;
+  }
+
+  p {
+    font-size:1.5em;
+    max-width:600px;
+    margin: 20px auto;
+    animation: fadeIn 4s ease-in;
+  }
+
+  button {
+    margin-top:30px;
+    padding:15px 30px;
+    font-size:1.2em;
+    border:none;
+    border-radius:10px;
+    background:#ff69b4;
+    color:white;
+    cursor:pointer;
+    box-shadow: 2px 2px 15px #ff69b4;
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #fff;
+    opacity: 0.8;
+    z-index: 9999;
+    animation: fall 3s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg);}
+    100% { transform: translateY(600px) rotate(360deg);}
+  }
+
+  @keyframes fadeIn {
+    0% {opacity:0;}
+    100% {opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<h1>Olá, meu amor! 💖</h1>
+<p>Hoje preparei algo só para ti…  
+Um presente feito do meu coração, cheio de amor e surpresas. Prepara-te para algo inesquecível! ✨</p>
+
+<button id="loveButton">Clique e recebe uma frase de amor 💌</button>
+<p id="lovePhrase" style="font-size:1.3em; margin-top:20px;"></p>
+
+<p style="margin-top:50px; font-size:1.8em; text-shadow: 2px 2px 10px #ff1493;" id="finalMessage">
+[Nome dela], tu és o amor da minha vida.  
+Hoje, amanhã e sempre, quero estar contigo. 💖  
+Quero construir contigo um mundo cheio de aventuras, risadas e amor infinito. 🌹
+</p>
+
+<!-- Música de fundo -->
+<audio id="bgMusic" autoplay loop>
+  <source src="URL_DA_SUA_MUSICA.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Criar estrelas
+for(let i=0;i<100;i++){
+  let star=document.createElement('div');
+  star.className='star';
+  star.style.top=Math.random()*100+'%';
+  star.style.left=Math.random()*100+'%';
+  star.style.width=(Math.random()*2+1)+'px';
+  star.style.height=(Math.random()*2+1)+'px';
+  document.getElementById('stars').appendChild(star);
+}
+
+// Lista de frases românticas
+const frases=[
+  "Tu és o meu sorriso favorito. 💖",
+  "Cada momento contigo é um sonho que não quero acordar. ✨",
+  "Amar-te é a minha aventura favorita. 🌹",
+  "O meu coração bate em sintonia contigo. 💓",
+  "Tu és a razão dos meus melhores dias. ☀️",
+  "Contigo, tudo é mais bonito e mágico. 🌙",
+  "Eu te amo mais do que palavras conseguem dizer. 💌",
+  "Tu és o meu 'sempre' favorito. 💖",
+  "Cada olhar teu é uma faísca de felicidade. ✨",
+  "Estar contigo é como estar em casa, onde quer que estejamos. 🏡",
+  "O teu riso é a minha música preferida. 🎶",
+  "Contigo, até o silêncio é perfeito. 🌌",
+  "Tu és o meu universo particular. 🌠",
+  "Eu não sabia o que era amor até te encontrar. 💌",
+  "Amo-te em cada detalhe, cada gesto, cada sorriso. 💖",
+  "Tu és o meu presente todos os dias. 🎁",
+  "Contigo, todos os problemas desaparecem. 🌈",
+  "Amo-te mais a cada dia que passa. 💞",
+  "Tu és a melhor parte de mim. 💖",
+  "Quero passar cada dia da minha vida a fazer-te feliz. 🌹"
+];
+
+// Botão para mostrar frases
+document.getElementById('loveButton').addEventListener('click',()=>{
+  const frase = frases[Math.floor(Math.random()*frases.length)];
+  document.getElementById('lovePhrase').innerText = frase;
+
+  // Criar confetes
+  for(let i=0;i<20;i++){
+    let c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.left=Math.random()*100+'%';
+    c.style.backgroundColor=['#ff69b4','#ff1493','#ffb6c1','#fff'][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>{c.remove();},3000);
+  }
+});
+</script>
+
+</body>
+</html>
